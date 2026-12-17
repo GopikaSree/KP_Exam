@@ -2,6 +2,8 @@
 import { test, expect } from '@playwright/test';
 import { kploginpage } from "../pages/kploginpage";
 
+test.describe('Kerala Property Verification', () =>
+{
 test.beforeEach(async ({ page }) => {
     await page.goto('https://keralaproperty.in/member/register/');
 });
@@ -19,5 +21,6 @@ test('Create Account', async ({ page }) => {
 
     const loginpage = new kploginpage(page);
     await loginpage.createaccount();
-
+    await page.waitForTimeout(5000)
+});
 });
